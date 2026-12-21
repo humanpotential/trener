@@ -1901,14 +1901,14 @@ const IC=k=>`<span class="ic">${ICS[k]||''}</span>`;window.DEMA_IC=IC;window.DEM
 
 /* ===== Пробный доступ: упражнения на 30% короче ===== */
 const TRL={
- schulte:{task:'<b>Нажимай</b> числа от&nbsp;1 до&nbsp;16 по&nbsp;порядку. Цель&nbsp;— 22&nbsp;секунды.',1:{n:4,goal:22,limit:60,gt:'уложиться в 22 секунды'},2:{n:5,goal:35,limit:90,gt:'уложиться в 35 секунд',d:'Таблица 5×5, цель — 35 секунд.'}},
+ schulte:{task:'<b>Нажимай</b> числа от&nbsp;1 до&nbsp;16 по&nbsp;порядку. Цель&nbsp;— 22&nbsp;секунды.',1:{n:4,goal:22,limit:22,gt:'уложиться в 22 секунды'},2:{n:5,goal:35,limit:35,gt:'уложиться в 35 секунд',d:'Таблица 5×5, цель — 35 секунд.'}},
  catch:{1:{N:21,goal:17,gt:'17 кругов из 21'},2:{N:21,goal:15,gt:'15 кругов из 21',d:'Круг виден меньше секунды, а иногда вместо него выскакивает квадрат-ловушка — его не трогай. Цель — 15 кругов из 21.'}},
  rotate:{1:{N:14,goal:11,gt:'11 верных из 14'},2:{N:14,goal:11,gt:'11 верных из 14',d:'Повороты до 180°, а фигуры сложнее и крупнее. Цель — 11 верных из 14.'}},
  whatsnew:{1:{R:7,goal:6,gt:'6 верных из 7'},2:{R:7,goal:6,gt:'6 верных из 7',d:'Слов уже 12, а времени на запоминание чуть больше. Цель — 6 верных из 7.'}},
  streams:{1:{T:63},2:{T:63,sw:14,d:'Каждые 14 секунд поток меняется: то левый, то правый. Следи за подсказкой сверху.'}},
  same:{1:{T:42,goal:21,gt:'21 правильный за 42 секунды'},2:{T:42,goal:20,gt:'20 правильных за 42 секунды',d:'Значки похожи друг на друга — смотри на детали. Цель — 20 правильных за 42 секунды.'}},
  traffic:{1:{N:28,maxE:3,gt:'не больше 3 ошибок из 28'},2:{N:28,maxE:3,gt:'не больше 3 ошибок из 28',d:'Сигналы быстрее, а ещё появляется мигающий зелёный — на него не жми.'}}};
-const CF=(e,l)=>CFG.mode=='trial'&&TRL[e.id]&&TRL[e.id][l]?Object.assign({},e.L[l],TRL[e.id][l]):e.L[l];
+const CF=(e,l)=>{let c=CFG.mode=='trial'&&TRL[e.id]&&TRL[e.id][l]?Object.assign({},e.L[l],TRL[e.id][l]):e.L[l];if(c&&c.limit&&c.goal&&c.goal<c.limit)c=Object.assign({},c,{limit:c.goal});return c};
 const TASK=e=>CFG.mode=='trial'&&TRL[e.id]&&TRL[e.id].task||e.task;
 
 /* ===== Без приближения экрана при двойном нажатии ===== */
@@ -2035,10 +2035,10 @@ function wire(rep,main){$('b-rep').onclick=rep;if($('b-main'))$('b-main').onclic
 
 function finish(raw){const e=EX[cur],c=CF(e,lv),s=st(e.id);
  if(raw.timeout){
-  $('res').innerHTML=`<div class="rmain"><div class="rtop"><div class="rl u">${nm(e)}</div><div class="rn u"><em>${raw.found}</em><small> из ${raw.N}</small></div><div class="rlbl">чисел найдено за ${c.limit} секунд</div><div class="rt">Время вышло — попытка не засчитана.</div></div>`+acts()+'</div>';
+  $('res').innerHTML=`<div class="rmain"><div class="rtop"><div class="rl u">${nm(e)}</div><div class="rn u"><em>${raw.found}</em><small> из ${raw.N}</small></div><div class="rlbl">чисел найдено за ${c.limit} ${plural(c.limit,'секунду','секунды','секунд')}</div><div class="rt">Время вышло — попытка не засчитана.</div></div>`+acts()+'</div>';
   wire(()=>play(lv));reveal();setTimeout(deny,350);if(CFG.mode=='trial')trialLog(e,trialPct(e,null,c,raw));return}
- const r=e.result(raw,c),key=e.id+(lv==2?'-2':'');logTry(key,r.score,r.low);const trialDone=trialLog(e,trialPct(e,r,c));
- const prev=best[key],isBest=prev==null||(r.low?r.score<prev:r.score>prev);if(isBest){best[key]=r.score;ls.set('dema-best',best)}
+ const r=e.result(raw,c),key=e.id+(lv==2?'-2':'');if(!raw.to)logTry(key,r.score,r.low);const trialDone=trialLog(e,trialPct(e,r,c));
+ const prev=best[key],isBest=!raw.to&&(prev==null||(r.low?r.score<prev:r.score>prev));if(isBest){best[key]=r.score;ls.set('dema-best',best)}
  if((lv==2||e.one)&&r.pass){s.d2=1;saveDay()}
  const lvAw=r.pass?progDone(e,lv==2):false;
  const sec=r.stats.find(x=>x[1]=='Ошибки')||r.stats[1];
