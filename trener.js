@@ -2210,9 +2210,9 @@ function showAboutTM(){
  sheet(`<div class="ofk">Тренажёр мозга</div><div class="oft">2&nbsp;минуты в&nbsp;день на&nbsp;90&nbsp;дней</div>
  <div class="tmsk">${sk.map(([n,c],k)=>`<span style="--c:${c};--k:${k}"><i></i>${n}</span>`).join('')}</div>
  <div class="tmab">
-  <div><b>1</b><span>Упражнение ежедневно в&nbsp;10:00 по&nbsp;2&nbsp;минуты</span></div>
-  <div><b>2</b><span>3&nbsp;уровня по&nbsp;30&nbsp;дней</span></div>
-  <div><b>3</b><span>Раз в&nbsp;месяц&nbsp;— твой прогресс в&nbsp;цифрах</span></div>
+  <div><b>1</b><span>Ежедневно в&nbsp;10:00 упражнение по&nbsp;2&nbsp;минуты</span></div>
+  <div><b>2</b><span>3&nbsp;уровня сложности, по&nbsp;30&nbsp;дней каждый</span></div>
+  <div><b>3</b><span>Подарки, награды, бонусы</span></div>
  </div>
  <div class="tmpay tmanim"><button class="pzb" data-go="${CFG.payForever}">35&nbsp;€<small>навсегда</small></button><button class="pzb alt" data-go="${CFG.payMonthly}">19&nbsp;€<small>в&nbsp;месяц</small></button></div>`)}
 document.addEventListener('click',ev=>{
