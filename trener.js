@@ -1955,7 +1955,7 @@ const INS=(()=>{const ICON='https://humanpotential.github.io/trener/icon.png',NA
  return{btn,open,want:/[?&]install=1/.test(location.search)}})();
 
 /* ===== Напоминание: первые 3 пройденных упражнения ===== */
-const TG_BOT='ihptrainerbot'; // имя Telegram-бота для напоминаний, без @
+const TG_BOT=''; // включить Telegram: вписать 'ihptrainerbot', когда в боте будет рассылка // имя Telegram-бота для напоминаний, без @
 const REM={get BOT(){return (typeof CFG!='undefined'&&CFG.tgBot)||TG_BOT},
  ok(){if(CFG.mode=='trial')return false;const r=ls.get('dema-rem',{n:0,done:0});return !r.done&&r.n<3},
  tick(){const r=ls.get('dema-rem',{n:0,done:0});r.n++;ls.set('dema-rem',r)},
